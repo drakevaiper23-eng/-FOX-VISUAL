@@ -12,5 +12,6 @@ python3 -m http.server 8000
 
 ## Publicación
 
-El sitio se publica en GitHub Pages automáticamente al actualizar la rama `main`.
-La URL pública es https://drakevaiper23-eng.github.io/-FOX-VISUAL/.
+Activa GitHub Pages una vez en **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Después, cada actualización de la rama `main` se publicará automáticamente en
+https://drakevaiper23-eng.github.io/-FOX-VISUAL/.
