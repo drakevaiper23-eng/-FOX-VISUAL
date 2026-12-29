@@ -1,6 +1,6 @@
 # Fox Visuals
 
-Static visual reconstruction of the Fox Visuals catalogue based on a screen recording. The app thumbnails are illustrative placeholders, not the original screenshots.
+Static visual reconstruction of the Fox Visuals catalogue based on a screen recording and user-provided screenshots. The app thumbnails are cropped from those reference screenshots.
 
 Search and category filters work locally. Sign-in, access requests, payments and the simulations themselves are **not implemented**; their original code was not available.
 
