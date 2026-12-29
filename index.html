@@ -26,7 +26,7 @@
     header { position: sticky; top: 0; z-index: 5; background: rgba(5, 20, 35, .97); border-bottom: 1px solid #1c344b; }
     .header-inner { height: 75px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; gap: 13px; align-items: center; }
-    .brand-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(145deg, #35bcf1, #2361de); box-shadow: 0 0 24px #218be45c; font-size: 24px; font-weight: 900; }
+    .brand-icon { display: block; width: 44px; height: 44px; object-fit: contain; }
     .brand strong { display: block; font: bold 24px/1 Georgia, serif; letter-spacing: -.06em; }
     .brand small { display: block; margin-top: 5px; color: #9fb6cf; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
     .outline { border: 1px solid #31516b; border-radius: 999px; padding: 10px 16px; background: #10283d; color: #dceafb; }
@@ -69,6 +69,7 @@
     .app[hidden] { display: none; }
     .app-head { display: flex; align-items: center; gap: 14px; }
     .app-icon { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 17px; background: linear-gradient(140deg, #1d458f, #3878df); font-size: 23px; font-weight: 900; }
+    .app-icon.fortnite-icon { height: auto; border-radius: 0; background: none; }
     .app-icon.ps5 { font-size: 17px; }
     .app h3 { font-size: 18px; margin: 0 0 5px; }
     .subtitle { color: #9eabb6; font-size: 12px; margin: 0; }
@@ -120,7 +121,7 @@
   <header>
     <div class="wide header-inner">
       <a class="brand" href="#" aria-label="Fox Visuals home">
-        <span class="brand-icon" aria-hidden="true">≡</span>
+        <img class="brand-icon" src="assets/fox-visuals-logo.jpg" width="1024" height="1024" alt="">
         <span><strong>Fox Visuals</strong><small>A PLAYABLE INTERNET</small></span>
       </a>
       <button class="outline" type="button" data-sign-in>Sign in / Register</button>
@@ -142,7 +143,7 @@
       <p class="notice">⚠ 100% fake simulators — <strong>no real money, items, or accounts, ever.</strong></p>
       <p class="preview-notice">Reconstructed preview: apps, sign-in and payments are not connected.</p>
       <form class="search" role="search">
-        <input id="search" type="search" placeholder="Search in 4 apps" aria-label="Search apps">
+        <input id="search" type="search" placeholder="Search in 3 apps" aria-label="Search apps">
         <button type="submit" aria-label="Search">⌕</button>
       </form>
       <div class="filters" aria-label="Filter apps">
@@ -156,7 +157,7 @@
       <section id="how" class="how">
         <h2>How it works</h2>
         <div class="steps">
-          <article class="step"><span class="number">1</span><h3>Pick an app</h3><p>Fortnite, PS5 Console Menu, Phantom, or PayPal — choose a demo to explore.</p></article>
+          <article class="step"><span class="number">1</span><h3>Pick an app</h3><p>Fortnite, PS5 Console Menu, or Phantom — choose a demo to explore.</p></article>
           <article class="step"><span class="number">2</span><h3>Explore the demo</h3><p>See fictional screens and sample details. No real account or personal data is connected.</p></article>
           <article class="step"><span class="number">3</span><h3>Screenshot &amp; share</h3><p>Every screen is a visual simulation. No money, crypto, or items are moved.</p></article>
         </div>
@@ -166,7 +167,7 @@
         <h2>Browse the apps</h2>
         <p class="intro">Choose a fictional experience to explore.</p>
         <article class="app" data-categories="mobile avatar gifting bundle">
-          <div class="app-head"><span class="app-icon">F</span><div><h3>Fortnite App</h3><p class="subtitle">Lobby, item shop and gifting — the fake way</p></div></div>
+          <div class="app-head"><img class="app-icon fortnite-icon" src="assets/fortnite-logo.png" width="221" height="213" alt=""><div><h3>Fortnite App</h3><p class="subtitle">Lobby, item shop and gifting — the fake way</p></div></div>
           <p class="description">A browser-based Fortnite simulation with an animated lobby, discovery, item shop, locker and local gifting. Works on desktop and mobile browsers. No Epic account, real items, V-Bucks or purchases are connected.</p>
           <div class="purchase"><span class="price">$10 <small>one-time</small></span><button class="request" type="button" data-sign-in>Sign in to request</button></div>
           <p class="access-note">Sign in or register; the admin must approve app access.</p>
@@ -189,14 +190,6 @@
           <p class="stars" aria-label="Five stars">★★★★★</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>@foxvis</strong></div><div><small>PLATFORM</small><strong>iOS &amp; Android</strong><p>Mobile</p></div><div><small>ACCESS</small><strong>Simulation</strong></div></div>
           <div class="previews" tabindex="0" aria-label="Phantom simulation previews"><img src="assets/phantom-previews.png" width="411" height="231" alt="Three previews of a fictional wallet balance, token menu, and cash card."></div>
-        </article>
-        <article class="app" data-categories="mobile gifting">
-          <div class="app-head"><span class="app-icon">P</span><div><h3>PayPal</h3><p class="subtitle">Just LARP It — send edition</p></div></div>
-          <p class="description">A fan-made money-transfer screen simulation. Choose a fictional contact and amount to preview the flow; no real account, payment, or personal data is involved.</p>
-          <div class="purchase"><span class="price">Free</span><button class="request" type="button" data-sign-in>Sign in to request</button></div>
-          <p class="access-note">Sign in or register; the admin must approve app access.</p>
-          <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Any browser</strong><p>Web</p></div></div>
-          <div class="previews" tabindex="0" aria-label="PayPal simulation previews"><img src="assets/paypal-previews.png" width="411" height="231" alt="Three demo previews of a fictional balance, contacts, and send screen."></div>
         </article>
         <p class="empty" hidden>No apps match your search.</p>
       </section>
