@@ -1,5 +1,5 @@
 export default {
-  apiKey: 'AIzaSyD7zFh_8_e2fGhtZTDNys_dRW0JUGFybFA',
+  apiKey: 'AIzaSyD7zFh_8_e2fGhtZTDNys_dRW0JUGFybfA',
   authDomain: 'fox-visuals.firebaseapp.com',
   databaseURL: 'https://fox-visuals-default-rtdb.firebaseio.com',
   projectId: 'fox-visuals',

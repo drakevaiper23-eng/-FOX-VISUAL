@@ -1,4 +1,4 @@
-import firebaseConfig from './firebase-config.js';
+import firebaseConfig from './firebase-config.js?v=2';
 
 const dialog = document.querySelector('#access-dialog');
 const accountButton = document.querySelector('#account-button');
