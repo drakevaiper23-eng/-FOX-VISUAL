@@ -13,6 +13,8 @@ Requires **Firestore**: create the database in the Firebase console and publish 
 - Press **J** while signed in as `drakevaiper23@gmail.com` to search accounts, grant or remove app access, and block or unblock. That account is never blocked.
 - Accounts that signed in before Firestore was set up appear after their next visit.
 
+**Open** on the Fortnite card loads `fortnite.html`, a user-provided fan-made simulation. `guard.js` redirects accounts without access, but it runs in the browser: the file itself is still publicly downloadable.
+
 The device ID lives in the browser's local storage, so the limit deters account sharing but is not tamper-proof. The page content itself is static and public.
 
 ## Local preview

@@ -316,7 +316,8 @@ export function createAccessControl(firestore, db, onSignOut) {
       event.stopImmediatePropagation();
       const { id, name } = APPS[index];
       if (hasAccess(id)) {
-        notify(`${name} is not available to open yet.`);
+        if (id === 'fortnite') location.assign('fortnite.html');
+        else notify(`${name} is not available to open yet.`);
         return;
       }
       button.disabled = true;
