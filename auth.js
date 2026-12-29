@@ -23,8 +23,14 @@ function messageFor(error) {
       return 'This website address is not authorized in Firebase yet.';
     case 'auth/network-request-failed':
       return 'Could not connect to Google. Check your connection and try again.';
+    case 'auth/operation-not-allowed':
+      return 'Google sign-in is not enabled for this Firebase project.';
+    case 'auth/invalid-api-key':
+      return 'The Firebase web app configuration is invalid. Check firebase-config.js.';
+    case 'auth/configuration-not-found':
+      return 'Firebase Authentication is not configured for this project.';
     default:
-      return 'Google sign-in could not be completed. Please try again or check the Firebase setup.';
+      return `Google sign-in failed${error.code ? ` (${error.code})` : ''}. Check the Firebase setup and try again.`;
   }
 }
 
