@@ -1,5 +1,5 @@
 import firebaseConfig from './firebase-config.js?v=2';
-import { createAccessControl } from './access.js?v=1';
+import { createAccessControl } from './access.js?v=2';
 
 const dialog = document.querySelector('#access-dialog');
 const accountButton = document.querySelector('#account-button');

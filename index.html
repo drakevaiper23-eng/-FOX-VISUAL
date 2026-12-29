@@ -78,7 +78,7 @@
     .purchase { display: flex; align-items: center; gap: 7px; border-top: 1px solid #303239; }
     .price { white-space: nowrap; font-size: 23px; font-weight: 900; }
     .price small { color: #9faab5; font-size: 12px; font-weight: 400; }
-    .request { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: #0b79ed; color: white; font-size: 13px; font-weight: 800; }
+    .request { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: #0a84ff; color: white; font-size: 15px; font-weight: 800; }
     .request:hover { background: #2a99f5; }
     .access-note { margin: 13px 0 18px; color: #778391; font: 10px/1.5 monospace; }
     .stars { margin: 0 0 16px; color: #ffce1d; font-size: 14px; letter-spacing: 1px; }
@@ -121,7 +121,7 @@
     }
     @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
   </style>
-  <link rel="stylesheet" href="access.css?v=1">
+  <link rel="stylesheet" href="access.css?v=2">
 </head>
 <body>
   <header>
@@ -175,7 +175,7 @@
         <article class="app" data-categories="mobile avatar gifting bundle">
           <div class="app-head"><img class="app-icon fortnite-icon" src="assets/fortnite-logo.png" width="221" height="213" alt=""><div><h3>Fortnite App</h3><p class="subtitle">Lobby, item shop and gifting — the fake way</p></div></div>
           <p class="description">A browser-based Fortnite simulation with an animated lobby, discovery, item shop, locker and local gifting. Works on desktop and mobile browsers. No Epic account, real items, V-Bucks or purchases are connected.</p>
-          <div class="purchase"><span class="price">$10 <small>one-time</small></span><button class="request" type="button" data-sign-in>Sign in to request</button></div>
+          <div class="purchase"><span class="price">$10 <small>one-time</small></span><button class="request" type="button" data-sign-in>Subscribe</button></div>
           <p class="access-note">Sign in or register; the admin must approve app access.</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Web</strong><p>Desktop · mobile browser</p></div></div>
           <div class="previews" tabindex="0" aria-label="Fortnite simulation previews"><img src="assets/fortnite-previews.png" width="411" height="231" alt="Three previews of the fictional Fortnite lobby."></div>
@@ -183,7 +183,7 @@
         <article class="app" data-categories="avatar gifting bundle">
           <div class="app-head"><span class="app-icon ps5">PS5</span><div><h3>PS5 Console Menu</h3><p class="subtitle">Just LARP It — Console edition</p></div></div>
           <p class="description">A fictional PS5-style home screen with a game rail, settings, control center, store and gifting screens. Every purchase flow is only a simulation: no console, PlayStation account, card or money is connected.</p>
-          <div class="purchase"><span class="price">$20 <small>one-time</small></span><button class="request" type="button" data-sign-in>Sign in to request</button></div>
+          <div class="purchase"><span class="price">$20 <small>one-time</small></span><button class="request" type="button" data-sign-in>Subscribe</button></div>
           <p class="access-note">Sign in or register; the admin must approve app access.</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Any browser</strong><p>Best in landscape</p></div></div>
           <div class="previews" tabindex="0" aria-label="PS5 console simulation previews"><img src="assets/ps5-previews.png" width="411" height="231" alt="Three previews of the fictional console home, store, and purchase screen."></div>
@@ -191,7 +191,7 @@
         <article class="app phantom-app" data-categories="mobile bundle">
           <div class="app-head"><img class="app-icon" src="assets/phantom-icon.png" width="68" height="68" alt=""><div><h3>Phantom</h3><p class="subtitle">Just LARP It — crypto edition</p></div></div>
           <p class="description">A fake Phantom wallet with a balance and token list you set yourself — send, receive, and swap screens included. No real wallet, seed phrase, or crypto is ever connected or moved.</p>
-          <div class="purchase"><span class="price">$10 <small>/mo</small></span><button class="request" type="button" data-sign-in>Sign in to request</button></div>
+          <div class="purchase"><span class="price">$10 <small>/mo</small></span><button class="request" type="button" data-sign-in>Subscribe</button></div>
           <p class="access-note">Sign in or register; the admin must approve app access.</p>
           <p class="stars" aria-label="Five stars">★★★★★</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>@foxvis</strong></div><div><small>PLATFORM</small><strong>iOS &amp; Android</strong><p>Mobile</p></div><div><small>ACCESS</small><strong>Simulation</strong></div></div>
@@ -278,6 +278,6 @@
       });
     }
   </script>
-  <script type="module" src="auth.js?v=4"></script>
+  <script type="module" src="auth.js?v=5"></script>
 </body>
 </html>

@@ -65,15 +65,17 @@ export function createAccessControl(firestore, db, onSignOut) {
 
   const isAdmin = () => Boolean(user?.emailVerified && isAdminEmail(user.email));
 
+  const hasAccess = id => Boolean(user && (isAdmin() || record?.apps?.includes(id)));
+
   function renderButtons() {
     requestButtons.forEach((button, index) => {
-      const id = APPS[index].id;
-      const granted = user && (isAdmin() || record?.apps?.includes(id));
-      const requested = !granted && record?.requests?.includes(id);
-      button.textContent = !user ? 'Sign in to request'
-        : granted ? 'Access granted ✓' : requested ? 'Request sent' : 'Request access';
-      button.disabled = Boolean(granted || requested);
+      button.textContent = hasAccess(APPS[index].id) ? 'Open' : 'Subscribe';
     });
+  }
+
+  function notify(text) {
+    status.textContent = text;
+    document.querySelector('#access-dialog').showModal();
   }
 
   function setBlocked(blocked) {
@@ -312,15 +314,20 @@ export function createAccessControl(firestore, db, onSignOut) {
     button.addEventListener('click', async event => {
       if (!user) return;
       event.stopImmediatePropagation();
+      const { id, name } = APPS[index];
+      if (hasAccess(id)) {
+        notify(`${name} is not available to open yet.`);
+        return;
+      }
       button.disabled = true;
       try {
-        await updateDoc(doc(db, 'users', user.uid), { requests: arrayUnion(APPS[index].id) });
+        await updateDoc(doc(db, 'users', user.uid), { requests: arrayUnion(id) });
+        notify('Request sent. The administrator must approve your access.');
       } catch (error) {
         console.error('Access request failed:', error.code || error.message);
-        status.textContent = 'The request could not be sent. Please try again later.';
-        document.querySelector('#access-dialog').showModal();
-        button.disabled = false;
+        notify('The request could not be sent. Please try again later.');
       }
+      button.disabled = false;
     }, { capture: true });
   });
 
