@@ -1,17 +1,17 @@
-# FOX VISUAL
+# Fox Visuals
 
-Página inicial del estudio creativo FOX VISUAL. Es un sitio estático y adaptable a móviles.
+Static visual reconstruction of the Fox Visuals catalogue based on a screen recording. The app thumbnails are illustrative placeholders, not the original screenshots.
 
-## Vista previa local
+Search and category filters work locally. Sign-in, access requests, payments and the simulations themselves are **not implemented**; their original code was not available.
 
-Abre `index.html` en un navegador o inicia un servidor desde esta carpeta:
+## Local preview
+
+Open `index.html` in a browser, or run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-## Publicación
+## Publishing
 
-Activa GitHub Pages una vez en **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-Después, cada actualización de la rama `main` se publicará automáticamente en
-https://drakevaiper23-eng.github.io/-FOX-VISUAL/.
+The existing GitHub Pages workflow deploys `main` once Pages is enabled in **Settings → Pages → Build and deployment → Source → GitHub Actions**. This reconstruction is on a separate branch and is not published.
