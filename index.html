@@ -24,13 +24,14 @@
     .wide { width: min(1304px, calc(100% - 48px)); margin: auto; }
     .content { width: min(748px, calc(100% - 40px)); margin: auto; }
     header { position: sticky; top: 0; z-index: 5; background: rgba(5, 20, 35, .97); border-bottom: 1px solid #1c344b; }
-    .header-inner { height: 75px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; gap: 13px; align-items: center; }
+    .header-inner { height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; gap: 13px; align-items: center; flex-shrink: 0; }
     .brand-icon { display: block; width: 44px; height: 44px; object-fit: contain; }
     .brand strong { display: block; font: bold 24px/1 Georgia, serif; letter-spacing: -.06em; }
     .brand small { display: block; margin-top: 5px; color: #9fb6cf; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
     .outline { border: 1px solid #31516b; border-radius: 999px; padding: 10px 16px; background: #10283d; color: #dceafb; }
     .outline:hover { border-color: #69b8ec; }
+    #account-button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hero { min-height: 447px; padding: 40px 0 75px; background: radial-gradient(ellipse at 20% 85%, #09253d 0%, #071727 60%); }
     h1 { margin: 0 0 20px; font: 900 clamp(38px, 4vw, 55px)/.98 Georgia, serif; letter-spacing: -.055em; }
     h1 span { color: #76c9f6; background: linear-gradient(90deg, #84e2f5, #7394f5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -245,6 +246,6 @@
       });
     }
   </script>
-  <script type="module" src="auth.js?v=2"></script>
+  <script type="module" src="auth.js?v=3"></script>
 </body>
 </html>

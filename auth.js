@@ -46,7 +46,8 @@ if (!firebaseConfig) {
     const provider = new GoogleAuthProvider();
 
     onAuthStateChanged(auth, user => {
-      accountButton.textContent = user ? 'Account' : 'Sign in / Register';
+      accountButton.textContent = user ? (user.email || 'Account') : 'Sign in / Register';
+      accountButton.title = user?.email || '';
       title.textContent = user ? 'Your account' : 'Sign in';
       description.textContent = user
         ? 'You are signed in. Purchases and access requests are not connected yet.'
