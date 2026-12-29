@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 1. Create a Firebase project and register a web app in the Firebase console.
 2. Enable **Authentication → Sign-in method → Google**.
-3. Add the website's hostname under **Authentication → Settings → Authorized domains**. Use an HTTPS site or an authorized local development address.
+3. Add the deployed website's hostname under **Authentication → Settings → Authorized domains**. For this GitHub Pages site, add `drakevaiper23-eng.github.io`. Use an HTTPS site or an authorized local development address.
 4. Replace `null` in `firebase-config.js` with the web app configuration object from Firebase. Use only the client-side web configuration; never put service-account keys, passwords, or other private credentials in this repository.
 5. Serve or deploy the site and try signing in and out. Firebase handles the Google sign-in popup; the site does not collect Google passwords.
 
