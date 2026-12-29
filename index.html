@@ -121,6 +121,7 @@
     }
     @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
   </style>
+  <link rel="stylesheet" href="access.css?v=1">
 </head>
 <body>
   <header>
@@ -146,7 +147,7 @@
     <div class="content">
       <nav class="tabs" aria-label="Explore"><a class="selected" href="#apps">Browse the apps</a><a href="#how">How it works →</a></nav>
       <p class="notice">⚠ 100% fake simulators — <strong>no real money, items, or external app accounts, ever.</strong></p>
-      <p class="preview-notice">Reconstructed preview: apps, access requests and payments are not connected.</p>
+      <p class="preview-notice">Reconstructed preview: apps and payments are not connected.</p>
       <form class="search" role="search">
         <input id="search" type="search" placeholder="Search in 3 apps" aria-label="Search apps">
         <button type="submit" aria-label="Search">⌕</button>
@@ -204,7 +205,7 @@
   <footer>Fox Visuals · A playful, fictional demo experience</footer>
   <dialog id="access-dialog" aria-labelledby="dialog-title">
     <h2 id="dialog-title">Sign in</h2>
-    <p id="auth-description">Sign in with Google. Purchases and access requests are not connected yet.</p>
+    <p id="auth-description">Sign in with Google. Purchases are not connected yet. Your email and device are saved; only one device is allowed.</p>
     <p id="account-details" hidden></p>
     <p id="auth-status" class="auth-status" role="status" aria-live="polite">Checking Google sign-in…</p>
     <div class="auth-actions">
@@ -212,6 +213,37 @@
       <button id="sign-out" type="button" hidden>Sign out</button>
       <form method="dialog"><button class="close-dialog">Close</button></form>
     </div>
+  </dialog>
+  <dialog id="admin-panel" aria-labelledby="admin-title">
+    <div class="admin-head">
+      <div>
+        <h2 id="admin-title">Panel Administrador · Fox Visual <span class="admin-only">SOLO DRAKEVAIPER23@GMAIL.COM</span></h2>
+        <p class="admin-muted">Tecla <kbd>J</kbd> · <span class="admin-total">0</span> correos registrados · <span class="admin-active">0</span> activos · <span class="admin-blocked">0</span> bloqueados</p>
+      </div>
+      <button class="admin-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <p class="admin-message" role="status"></p>
+    <div class="admin-body">
+      <div class="admin-side">
+        <div class="admin-tools">
+          <div class="admin-tools-head"><span>CORREOS REGISTRADOS</span><span>Límite: 1 disp.</span></div>
+          <input id="admin-search" type="search" placeholder="Buscar correo registrado..." aria-label="Buscar correo">
+          <div class="admin-filters">
+            <button type="button" data-admin-filter="all">Todos (<span>0</span>)</button>
+            <button type="button" data-admin-filter="requests">Sol. (<span>0</span>)</button>
+            <button type="button" data-admin-filter="active">Act. (<span>0</span>)</button>
+            <button type="button" data-admin-filter="blocked">Bloq. (<span>0</span>)</button>
+          </div>
+        </div>
+        <div class="admin-list"></div>
+      </div>
+      <div class="admin-detail"></div>
+    </div>
+  </dialog>
+  <dialog id="blocked-screen" aria-labelledby="blocked-title">
+    <h2 id="blocked-title">Acceso bloqueado</h2>
+    <p>Tu cuenta entró desde más de un dispositivo o fue bloqueada. Contacta al administrador.</p>
+    <button type="button">Cerrar sesión</button>
   </dialog>
   <script>
     const search = document.querySelector('#search');
@@ -246,6 +278,6 @@
       });
     }
   </script>
-  <script type="module" src="auth.js?v=3"></script>
+  <script type="module" src="auth.js?v=4"></script>
 </body>
 </html>

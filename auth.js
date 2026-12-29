@@ -1,4 +1,5 @@
 import firebaseConfig from './firebase-config.js?v=2';
+import { createAccessControl } from './access.js?v=1';
 
 const dialog = document.querySelector('#access-dialog');
 const accountButton = document.querySelector('#account-button');
@@ -38,20 +39,23 @@ if (!firebaseConfig) {
   status.textContent = 'Google sign-in needs a Firebase project before it can be used.';
 } else {
   try {
-    const [{ initializeApp }, { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut }] = await Promise.all([
+    const [{ initializeApp }, { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut }, firestore] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
       import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
     ]);
-    const auth = getAuth(initializeApp(firebaseConfig));
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
+    const access = createAccessControl(firestore, firestore.getFirestore(app), () => signOut(auth));
 
     onAuthStateChanged(auth, user => {
       accountButton.textContent = user ? (user.email || 'Account') : 'Sign in / Register';
       accountButton.title = user?.email || '';
       title.textContent = user ? 'Your account' : 'Sign in';
       description.textContent = user
-        ? 'You are signed in. Purchases and access requests are not connected yet.'
-        : 'Sign in with Google. Purchases and access requests are not connected yet.';
+        ? 'You are signed in. Purchases are not connected yet.'
+        : 'Sign in with Google. Purchases are not connected yet. Your email and device are saved; only one device is allowed.';
       details.hidden = !user;
       details.textContent = user ? [user.displayName, user.email].filter(Boolean).join(' — ') : '';
       googleButton.hidden = Boolean(user);
@@ -59,6 +63,7 @@ if (!firebaseConfig) {
       signOutButton.hidden = !user;
       signOutButton.disabled = false;
       status.textContent = '';
+      access.setUser(user);
     }, error => {
       status.textContent = messageFor(error);
       googleButton.disabled = true;
