@@ -94,6 +94,10 @@
     dialog::backdrop { background: #000a; }
     dialog p { color: #c1d9ee; font-size: 14px; line-height: 1.6; }
     dialog button { padding: 11px 20px; border: 0; border-radius: 10px; color: white; background: #1782e3; font-weight: 700; }
+    dialog button:disabled { cursor: not-allowed; opacity: .55; }
+    .auth-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .auth-actions .close-dialog { background: #263d52; }
+    .auth-status { min-height: 1.5em; }
     @media (max-width: 600px) {
       .wide { width: calc(100% - 32px); }
       .header-inner { height: 68px; }
@@ -124,7 +128,7 @@
         <img class="brand-icon" src="assets/fox-visuals-logo.jpg" width="1024" height="1024" alt="">
         <span><strong>Fox Visuals</strong><small>A PLAYABLE INTERNET</small></span>
       </a>
-      <button class="outline" type="button" data-sign-in>Sign in / Register</button>
+      <button class="outline" id="account-button" type="button" data-sign-in>Sign in / Register</button>
     </div>
   </header>
 
@@ -132,7 +136,7 @@
     <div class="content">
       <h1>PRODUCTS THAT<br><span>LEAD YOU TO SUCCESS</span></h1>
       <p>Step into interactive visual simulations built for exploring, pretending, and seeing what happens next.</p>
-      <div class="badges"><span>Fan-made simulations</span><span>No real money or accounts</span><span>Access checked per app</span></div>
+      <div class="badges"><span>Fan-made simulations</span><span>No real money or simulation accounts</span><span>Access checked per app</span></div>
       <div class="hero-actions"><a class="hero-button" href="#apps">Find your next world <span aria-hidden="true">↗</span></a><a class="hero-link" href="#how">HOW ACCESS WORKS ↓</a></div>
     </div>
   </section>
@@ -140,8 +144,8 @@
   <main>
     <div class="content">
       <nav class="tabs" aria-label="Explore"><a class="selected" href="#apps">Browse the apps</a><a href="#how">How it works →</a></nav>
-      <p class="notice">⚠ 100% fake simulators — <strong>no real money, items, or accounts, ever.</strong></p>
-      <p class="preview-notice">Reconstructed preview: apps, sign-in and payments are not connected.</p>
+      <p class="notice">⚠ 100% fake simulators — <strong>no real money, items, or external app accounts, ever.</strong></p>
+      <p class="preview-notice">Reconstructed preview: apps, access requests and payments are not connected.</p>
       <form class="search" role="search">
         <input id="search" type="search" placeholder="Search in 3 apps" aria-label="Search apps">
         <button type="submit" aria-label="Search">⌕</button>
@@ -193,14 +197,20 @@
         </article>
         <p class="empty" hidden>No apps match your search.</p>
       </section>
-      <p class="disclaimer"><strong>Demo only:</strong> These fan-made interface simulations are not affiliated with the services they reference. Never enter passwords, recovery phrases, payment details, or other sensitive information. No real accounts, money, crypto, or items are used.</p>
+      <p class="disclaimer"><strong>Demo only:</strong> These fan-made interface simulations are not affiliated with the services they reference. Never enter passwords, recovery phrases, payment details, or other sensitive information. No real game, wallet, or payment accounts, money, crypto, or items are used.</p>
     </div>
   </main>
   <footer>Fox Visuals · A playful, fictional demo experience</footer>
   <dialog id="access-dialog" aria-labelledby="dialog-title">
-    <h2 id="dialog-title">Preview only</h2>
-    <p>This is a visual reconstruction. Sign-in, purchases, and access requests are not connected yet. Please do not enter passwords or payment details.</p>
-    <form method="dialog"><button>Close</button></form>
+    <h2 id="dialog-title">Sign in</h2>
+    <p id="auth-description">Sign in with Google. Purchases and access requests are not connected yet.</p>
+    <p id="account-details" hidden></p>
+    <p id="auth-status" class="auth-status" role="status" aria-live="polite">Checking Google sign-in…</p>
+    <div class="auth-actions">
+      <button id="google-sign-in" type="button" disabled>Continue with Google</button>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+      <form method="dialog"><button class="close-dialog">Close</button></form>
+    </div>
   </dialog>
   <script>
     const search = document.querySelector('#search');
@@ -234,10 +244,7 @@
         updateApps();
       });
     }
-    const accessDialog = document.querySelector('#access-dialog');
-    for (const button of document.querySelectorAll('[data-sign-in]')) {
-      button.addEventListener('click', () => accessDialog.showModal());
-    }
   </script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>
